@@ -3,6 +3,7 @@ import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "../../assets/js/whatsapp.js";
 export const SITE = {
   name: "Shalom Digital Solutions",
   shortName: "Shalom Digital",
+  basePath: "/shalomdigital",
   domain: "https://shalomdigitalsolution.in",
   whatsappNumber: WHATSAPP_NUMBER,
   whatsappDisplay: WHATSAPP_DISPLAY,

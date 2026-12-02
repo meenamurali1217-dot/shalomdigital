@@ -24,10 +24,30 @@ import { buildGetStartedPage } from "./templates/getStartedPage.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
+function prefixRootPaths(html) {
+  const withBasePath = (url) =>
+    url === SITE.basePath || url.startsWith(`${SITE.basePath}/`)
+      ? url
+      : `${SITE.basePath}${url}`;
+
+  return html
+    .replace(/(\bsrcset\s*=\s*)(["'])(.*?)\2/gi, (match, attr, quote, srcset) => {
+      const updatedSrcset = srcset.replace(
+        /(^|,\s*)(\/(?!\/))/g,
+        (candidate, separator, slash) => `${separator}${SITE.basePath}${slash}`
+      );
+      return `${attr}${quote}${updatedSrcset}${quote}`;
+    })
+    .replace(/(["'])(\/(?!\/)[^"']*)\1/g, (match, quote, url) =>
+      `${quote}${withBasePath(url)}${quote}`
+    );
+}
+
 function writeOutput(relPath, content) {
   const fullPath = path.join(ROOT, relPath);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-  fs.writeFileSync(fullPath, content, "utf8");
+  const output = relPath.endsWith(".html") ? prefixRootPaths(content) : content;
+  fs.writeFileSync(fullPath, output, "utf8");
 }
 
 function minifyCss(css) {
@@ -153,6 +173,8 @@ BLOG_POSTS.forEach((post, idx) => {
 for (const page of pages) {
   writeOutput(page.file, page.html);
 }
+
+writeOutput("websites.html", prefixRootPaths(fs.readFileSync(path.join(ROOT, "websites.html"), "utf8")));
 
 // 3. Generate sitemap.xml (including preserved /websites.html)
 const today = new Date().toISOString().slice(0, 10);

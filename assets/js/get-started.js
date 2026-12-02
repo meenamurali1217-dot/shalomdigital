@@ -6,7 +6,7 @@ import {
   WHATSAPP_DISPLAY,
   getGeneralWhatsAppUrl,
   sendProjectInquiry
-} from "/assets/js/whatsapp.js";
+} from "./whatsapp.js";
 
 function initGeneralWhatsAppButtons() {
   const generalUrl = getGeneralWhatsAppUrl();
