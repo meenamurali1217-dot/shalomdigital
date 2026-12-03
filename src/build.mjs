@@ -17,7 +17,8 @@ import {
   buildBlogIndexPage,
   buildBlogArticlePage,
   buildContactPage,
-  buildLegalPage
+  buildLegalPage,
+  build404Page
 } from "./templates/pages.mjs";
 import { buildGetStartedPage } from "./templates/getStartedPage.mjs";
 
@@ -25,6 +26,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
 function prefixRootPaths(html) {
+  if (!SITE.basePath) return html;
   const withBasePath = (url) =>
     url === SITE.basePath || url.startsWith(`${SITE.basePath}/`)
       ? url
@@ -34,12 +36,12 @@ function prefixRootPaths(html) {
     .replace(/(\bsrcset\s*=\s*)(["'])(.*?)\2/gi, (match, attr, quote, srcset) => {
       const updatedSrcset = srcset.replace(
         /(^|,\s*)(\/(?!\/))/g,
-        (candidate, separator, slash) => `${separator}${SITE.basePath}${slash}`
+        (candidate, separator) => `${separator}${SITE.basePath}/`
       );
       return `${attr}${quote}${updatedSrcset}${quote}`;
     })
-    .replace(/(["'])(\/(?!\/)[^"']*)\1/g, (match, quote, url) =>
-      `${quote}${withBasePath(url)}${quote}`
+    .replace(/\b(href|src|data-endpoint)\s*=\s*(["'])(\/(?!\/)[^"']*)\2/gi, (match, attr, quote, url) =>
+      `${attr}=${quote}${withBasePath(url)}${quote}`
     );
 }
 
@@ -174,14 +176,18 @@ for (const page of pages) {
   writeOutput(page.file, page.html);
 }
 
+// Build non-indexed custom 404 page
+writeOutput("404.html", build404Page());
+
+// Preserve /websites.html at root without /shalomdigital prefix corruption
 writeOutput("websites.html", prefixRootPaths(fs.readFileSync(path.join(ROOT, "websites.html"), "utf8")));
 
-// 3. Generate sitemap.xml (including preserved /websites.html)
+// 3. Generate sitemap.xml (indexable canonical URLs only; excludes 404.html and noindex /websites.html)
 const today = new Date().toISOString().slice(0, 10);
-const sitemapEntries = [
-  ...pages.map((p) => ({ loc: `${SITE.domain}${p.url}`, priority: p.priority })),
-  { loc: `${SITE.domain}/websites.html`, priority: "0.3" }
-];
+const sitemapEntries = pages.map((p) => ({
+  loc: `${SITE.domain}${p.url}`,
+  priority: p.priority
+}));
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

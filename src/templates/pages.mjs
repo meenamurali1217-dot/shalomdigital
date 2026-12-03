@@ -123,7 +123,8 @@ export function buildHomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE.name,
-    url: SITE.domain
+    url: SITE.domain,
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.domain }
   };
   const faqSchema = {
     "@context": "https://schema.org",
@@ -151,9 +152,9 @@ export function buildHomePage() {
     </div>
     <div class="container">
       <div class="hero-blended-inner">
-        <span class="eyebrow">Your Technology Partner</span>
+        <span class="eyebrow">Technology Partner &bull; Hyderabad, India</span>
         <h1 class="hero-title" id="heroTitle">We Build Digital Solutions That <span class="highlight-green">Grow Your Business</span></h1>
-        <p class="hero-desc" id="heroSubtitle">From professional websites and mobile applications to custom business software and digital marketing, we help businesses grow through innovative technology.</p>
+        <p class="hero-desc" id="heroSubtitle">From responsive websites and mobile applications to custom CRM/ERP software, Google SEO, and digital marketing in Hyderabad, we help businesses grow through dependable technology.</p>
         <div class="btn-group">
           <a href="#start-project" class="btn btn-primary btn-lg">Get a Free Consultation</a>
           <a href="#solutions" class="btn btn-secondary-dark btn-lg">Explore Our Services</a>
@@ -557,9 +558,11 @@ export function buildHomePage() {
   `;
 
   return renderPage({
-    title: "Shalom Digital Solutions | Website, Mobile App & Software Development Company",
-    description: "Shalom Digital Solutions builds responsive websites, mobile applications, custom CRM/ERP software, Google SEO, and digital marketing solutions for growing businesses.",
+    title: "Shalom Digital Solutions | Website, App & Software Development in Hyderabad",
+    description: "Shalom Digital Solutions offers professional website development, mobile app development, custom software, CRM, ERP, Google SEO and digital marketing services in Hyderabad.",
     canonicalPath: "/",
+    ogImagePath: "/public/images/hero/homepage-development-team.webp",
+    ogImageAlt: "Shalom Digital Solutions engineering workspace showcasing website, mobile app, and CRM dashboard development in Hyderabad",
     schemas: [webSiteSchema, faqSchema],
     activePath: "/",
     content,
@@ -569,6 +572,13 @@ export function buildHomePage() {
 
 export function buildAboutPage() {
   const crumbs = [{ label: "Home", url: "/" }, { label: "About Us", url: "/about/" }];
+  const aboutPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About Shalom Digital Solutions",
+    description: "Technology company in Hyderabad building custom websites, Android & iOS mobile apps, CRM/ERP software, and Google SEO solutions.",
+    url: `${SITE.domain}/about/`
+  };
   const content = `
   <section class="hero hero-blended">
     <div class="hero-bg-media" aria-hidden="true">
@@ -587,7 +597,7 @@ export function buildAboutPage() {
         ${renderBreadcrumbs(crumbs)}
         <span class="eyebrow">About Us &bull; Shalom Digital Solutions</span>
         <h1 class="hero-title" style="font-size:clamp(30px,4.2vw,46px);">About Shalom Digital Solutions</h1>
-        <p class="hero-desc">Your trusted technology partner for custom websites, mobile applications, business software, Google SEO, and digital marketing.</p>
+        <p class="hero-desc">Your trusted technology partner in Hyderabad for custom websites, mobile applications, business software, Google SEO, and digital marketing.</p>
         <div class="btn-group">
           <a href="/contact/" class="btn btn-primary btn-lg">Get a Free Quote</a>
           <a href="${waLink("Hi Shalom Digital Solutions, I would like to learn more about your company and services.")}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-dark btn-lg">
@@ -696,10 +706,12 @@ export function buildAboutPage() {
   ${renderCtaBanner()}`;
 
   return renderPage({
-    title: "About Us | Shalom Digital Solutions",
-    description: "Learn about Shalom Digital Solutions—who we are, what we build, our mission, vision, and structured 7-step software and web development process.",
+    title: "About Shalom Digital Solutions | Technology Partner in Hyderabad",
+    description: "Learn about Shalom Digital Solutions in Hyderabad—our mission, 7-step engineering workflow, custom websites, mobile apps, CRM/ERP software, and Google SEO.",
     canonicalPath: "/about/",
-    schemas: [breadcrumbSchema(crumbs)],
+    ogImagePath: "/public/images/about/about-software-team.webp",
+    ogImageAlt: "Shalom Digital Solutions engineering team collaborating in Hyderabad",
+    schemas: [breadcrumbSchema(crumbs), aboutPageSchema],
     activePath: "/about/",
     content
   });
@@ -707,6 +719,13 @@ export function buildAboutPage() {
 
 export function buildServicesOverviewPage() {
   const crumbs = [{ label: "Home", url: "/" }, { label: "Services", url: "/services/" }];
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Digital & Software Development Services in Hyderabad",
+    description: "Website development, mobile app development, custom CRM/ERP software, Google SEO, and digital marketing services in Hyderabad.",
+    url: `${SITE.domain}/services/`
+  };
   const content = `
   <section class="page-hero">
     <div class="container">
@@ -751,10 +770,12 @@ export function buildServicesOverviewPage() {
   ${renderCtaBanner()}`;
 
   return renderPage({
-    title: "Services | Website, Mobile App, Software, SEO & Marketing | Shalom Digital Solutions",
-    description: "Explore all services by Shalom Digital Solutions: Website Development, Mobile App Development, Software Development (CRM/ERP), Google SEO, and Digital Marketing.",
+    title: "Web, App, Software & SEO Services in Hyderabad | Shalom Digital Solutions",
+    description: "Explore website development, Android & iOS mobile app development, custom CRM/ERP software, Google SEO, and digital marketing services in Hyderabad.",
     canonicalPath: "/services/",
-    schemas: [breadcrumbSchema(crumbs)],
+    ogImagePath: "/public/images/services/website-development/website-development-showcase.webp",
+    ogImageAlt: "Website, mobile app, software, and SEO services in Hyderabad by Shalom Digital Solutions",
+    schemas: [breadcrumbSchema(crumbs), collectionSchema],
     activePath: "/services/",
     content
   });
@@ -771,8 +792,14 @@ export function buildServiceDetailPage(service) {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.name,
+    name: `${service.name} in ${SITE.locationCity}`,
+    serviceType: service.serviceType || service.name,
     description: service.metaDescription,
+    areaServed: [
+      { "@type": "City", name: SITE.locationCity },
+      { "@type": "State", name: SITE.locationRegion },
+      { "@type": "Country", name: SITE.locationCountry }
+    ],
     provider: {
       "@type": "Organization",
       name: SITE.name,
@@ -1078,6 +1105,8 @@ export function buildServiceDetailPage(service) {
     title: service.metaTitle,
     description: service.metaDescription,
     canonicalPath: service.url,
+    ogImagePath: service.image,
+    ogImageAlt: service.imageAlt,
     schemas: [breadcrumbSchema(crumbs), serviceSchema, faqSchema],
     activePath: service.url,
     content
@@ -1086,6 +1115,13 @@ export function buildServiceDetailPage(service) {
 
 export function buildIndustriesOverviewPage() {
   const crumbs = [{ label: "Home", url: "/" }, { label: "Industries", url: "/industries/" }];
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Industry Software & Digital Solutions in Hyderabad",
+    description: "Industry-specific software, websites, and mobile apps for hospitals, schools, colleges, real estate, retail, restaurants, and manufacturing.",
+    url: `${SITE.domain}/industries/`
+  };
   const content = `
   <section class="page-hero">
     <div class="container">
@@ -1127,10 +1163,12 @@ export function buildIndustriesOverviewPage() {
   ${renderCtaBanner()}`;
 
   return renderPage({
-    title: "Industry Software & Digital Solutions | Shalom Digital Solutions",
-    description: "Discover industry-specific websites, mobile apps, and CRM/ERP software for hospitals, schools, colleges, real estate, retail, restaurants, manufacturing, and general businesses.",
+    title: "Industry Software & Digital Solutions in Hyderabad | Shalom Digital Solutions",
+    description: "Discover industry-specific websites, mobile apps, and CRM/ERP management software in Hyderabad for hospitals, schools, colleges, real estate, retail, restaurants, and manufacturing.",
     canonicalPath: "/industries/",
-    schemas: [breadcrumbSchema(crumbs)],
+    ogImagePath: "/public/images/industries/business/general-business-office.webp",
+    ogImageAlt: "Industry-specific software and digital solutions in Hyderabad",
+    schemas: [breadcrumbSchema(crumbs), collectionSchema],
     activePath: "/industries/",
     content
   });
@@ -1143,6 +1181,24 @@ export function buildIndustryDetailPage(ind) {
     { label: ind.name, url: ind.url }
   ];
   const otherIndustries = INDUSTRIES.filter((i) => i.slug !== ind.slug).slice(0, 4);
+  const industryServiceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: ind.serviceType || ind.fullName,
+    serviceType: ind.serviceType || ind.fullName,
+    description: ind.metaDescription,
+    areaServed: [
+      { "@type": "City", name: SITE.locationCity },
+      { "@type": "State", name: SITE.locationRegion },
+      { "@type": "Country", name: SITE.locationCountry }
+    ],
+    provider: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: SITE.domain
+    },
+    url: `${SITE.domain}${ind.url}`
+  };
 
   const content = `
   <section class="hero hero-blended">
@@ -1297,7 +1353,9 @@ export function buildIndustryDetailPage(ind) {
     title: ind.metaTitle,
     description: ind.metaDescription,
     canonicalPath: ind.url,
-    schemas: [breadcrumbSchema(crumbs)],
+    ogImagePath: ind.image,
+    ogImageAlt: ind.imageAlt,
+    schemas: [breadcrumbSchema(crumbs), industryServiceSchema],
     activePath: ind.url,
     content
   });
@@ -1305,6 +1363,13 @@ export function buildIndustryDetailPage(ind) {
 
 export function buildPortfolioPage() {
   const crumbs = [{ label: "Home", url: "/" }, { label: "Portfolio", url: "/portfolio/" }];
+  const portfolioCollectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Portfolio & Solution Showcase",
+    description: "Interactive architectural concept projects by Shalom Digital Solutions in Hyderabad.",
+    url: `${SITE.domain}/portfolio/`
+  };
   const content = `
   <section class="hero hero-blended">
     <div class="hero-bg-media" aria-hidden="true">
@@ -1384,10 +1449,12 @@ export function buildPortfolioPage() {
   ${renderCtaBanner()}`;
 
   return renderPage({
-    title: "Portfolio & Sample Solutions | Shalom Digital Solutions",
-    description: "Explore sample web, mobile app, custom software, e-commerce, and digital marketing concepts from Shalom Digital Solutions.",
+    title: "Portfolio & Solution Showcase | Websites, Apps & Software | Shalom Digital Solutions",
+    description: "Explore interactive concept projects by Shalom Digital Solutions in Hyderabad across corporate websites, e-commerce, Android/iOS mobile apps, CRM, ERP, and industry portals.",
     canonicalPath: "/portfolio/",
-    schemas: [breadcrumbSchema(crumbs)],
+    ogImagePath: "/public/images/about/about-software-team.webp",
+    ogImageAlt: "Shalom Digital Solutions portfolio concept showcase",
+    schemas: [breadcrumbSchema(crumbs), portfolioCollectionSchema],
     activePath: "/portfolio/",
     content
   });
@@ -1395,6 +1462,13 @@ export function buildPortfolioPage() {
 
 export function buildBlogIndexPage() {
   const crumbs = [{ label: "Home", url: "/" }, { label: "Blog", url: "/blog/" }];
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Shalom Digital Solutions Blog & Digital Insights",
+    description: "Practical articles from Hyderabad on websites, mobile apps, Google SEO, CRM vs ERP, and business automation.",
+    url: `${SITE.domain}/blog/`
+  };
   const content = `
   <section class="page-hero">
     <div class="container">
@@ -1437,10 +1511,12 @@ export function buildBlogIndexPage() {
   ${renderCtaBanner()}`;
 
   return renderPage({
-    title: "Blog & Technology Insights | Shalom Digital Solutions",
-    description: "Read guides on business websites, mobile apps, Google SEO, CRM vs ERP, business automation, and choosing the right software.",
+    title: "Technology & Google SEO Blog | Shalom Digital Solutions Hyderabad",
+    description: "Practical guides from Shalom Digital Solutions in Hyderabad on business websites, Android & iOS apps, Google SEO, CRM vs ERP, business automation, and choosing software.",
     canonicalPath: "/blog/",
-    schemas: [breadcrumbSchema(crumbs)],
+    ogImagePath: "/public/images/blog/blog-google-seo.webp",
+    ogImageAlt: "Shalom Digital Solutions technology and Google SEO blog",
+    schemas: [breadcrumbSchema(crumbs), blogSchema],
     activePath: "/blog/",
     content
   });
@@ -1457,14 +1533,21 @@ export function buildBlogArticlePage(post, index) {
     "@type": "Article",
     headline: post.title,
     description: post.metaDescription,
+    image: [`${SITE.domain}${post.image}`],
     datePublished: post.date,
-    author: { "@type": "Organization", name: post.author },
+    dateModified: post.dateModified || post.date,
+    articleSection: post.category,
+    keywords: Array.isArray(post.keywords) ? post.keywords.join(", ") : post.category,
+    author: { "@type": "Organization", name: post.author, url: SITE.domain },
     publisher: {
       "@type": "Organization",
       name: SITE.name,
       logo: { "@type": "ImageObject", url: `${SITE.domain}${SITE.logoOriginalPath}` }
     },
-    mainEntityOfPage: `${SITE.domain}${post.url}`
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE.domain}${post.url}`
+    }
   };
 
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
@@ -1503,6 +1586,17 @@ export function buildBlogArticlePage(post, index) {
         `
           )
           .join("")}
+        ${
+          Array.isArray(post.relatedLinks) && post.relatedLinks.length
+            ? `
+        <div style="margin-top:28px;padding:18px 20px;border-radius:10px;background:var(--bg-soft);border:1px solid var(--border);">
+          <div style="font-family:var(--font-heading);font-weight:700;font-size:15px;color:var(--navy);margin-bottom:10px;">Related Shalom Digital Solutions Services</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            ${post.relatedLinks.map((lnk) => `<a href="${lnk.url}" class="btn btn-outline btn-sm">${escapeHtml(lnk.label)}</a>`).join("")}
+          </div>
+        </div>`
+            : ""
+        }
         <div style="margin-top:34px;padding-top:24px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
           <a href="/blog/" class="btn btn-outline btn-sm">&larr; Back to All Articles</a>
           <a href="/contact/" class="btn btn-primary btn-sm">Discuss Your Project</a>
@@ -1533,6 +1627,8 @@ export function buildBlogArticlePage(post, index) {
     description: post.metaDescription,
     canonicalPath: post.url,
     ogType: "article",
+    ogImagePath: post.image,
+    ogImageAlt: post.imageAlt,
     schemas: [breadcrumbSchema(crumbs), articleSchema],
     activePath: "/blog/",
     content
@@ -1541,6 +1637,13 @@ export function buildBlogArticlePage(post, index) {
 
 export function buildContactPage() {
   const crumbs = [{ label: "Home", url: "/" }, { label: "Contact Us", url: "/contact/" }];
+  const contactPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact Shalom Digital Solutions Hyderabad",
+    description: "Request a free quote for website development, mobile apps, CRM/ERP software, or Google SEO in Hyderabad.",
+    url: `${SITE.domain}/contact/`
+  };
   const content = `
   <section class="page-hero">
     <div class="container">
@@ -1562,8 +1665,9 @@ export function buildContactPage() {
         <div class="card" style="background:var(--navy);color:var(--white);border-color:transparent;">
           <span class="eyebrow">Direct Support</span>
           <h3 style="color:var(--white);font-size:22px;margin-bottom:12px;">Connect Directly on WhatsApp</h3>
-          <p style="color:#CBD5E1;font-size:15px;margin-bottom:18px;">Prefer a quick discussion? Reach our verified business WhatsApp number directly.</p>
-          <p style="font-size:18px;font-weight:700;color:var(--green);margin-bottom:18px;">WhatsApp: ${SITE.whatsappDisplay}</p>
+          <p style="color:#CBD5E1;font-size:15px;margin-bottom:14px;">Serving businesses across ${escapeHtml(SITE.locationDisplay)}. Reach our verified business WhatsApp or phone line directly.</p>
+          <p style="font-size:17px;font-weight:700;color:var(--green);margin-bottom:6px;">WhatsApp: ${SITE.whatsappDisplay}</p>
+          <p style="font-size:15px;margin-bottom:18px;"><a href="tel:+${SITE.whatsappNumber}" style="color:#E2E8F0;text-decoration:underline;">Call: ${SITE.whatsappDisplay}</a></p>
           <a href="${waLink("Hi Shalom Digital Solutions, I want to discuss a project for my business.")}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             ${iconSvg("whatsapp", 18)} Chat on WhatsApp Now
           </a>
@@ -1582,11 +1686,62 @@ export function buildContactPage() {
   </section>`;
 
   return renderPage({
-    title: "Contact Us & Request a Free Quote | Shalom Digital Solutions",
-    description: "Contact Shalom Digital Solutions to request a free quotation for website development, mobile apps, CRM/ERP software, Google SEO, or digital marketing.",
+    title: "Contact Shalom Digital Solutions Hyderabad | Request a Free Quote",
+    description: "Contact Shalom Digital Solutions in Hyderabad for website development, mobile apps, CRM/ERP software, or Google SEO. Call, WhatsApp +91 9177299362, or request a quote.",
     canonicalPath: "/contact/",
-    schemas: [breadcrumbSchema(crumbs)],
+    ogImagePath: "/public/images/process/support-specialist.webp",
+    ogImageAlt: "Contact Shalom Digital Solutions in Hyderabad for project enquiries",
+    schemas: [breadcrumbSchema(crumbs), contactPageSchema],
     activePath: "/contact/",
+    content
+  });
+}
+
+export function build404Page() {
+  const content = `
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Error 404</span>
+      <h1>Page Not Found</h1>
+      <p>The page you are looking for may have moved or no longer exists. Explore our core services below or contact our team on WhatsApp.</p>
+      <div class="btn-group" style="margin-top:24px;">
+        <a href="/" class="btn btn-primary btn-lg">Back to Homepage</a>
+        <a href="/services/" class="btn btn-secondary-dark btn-lg">Explore Services</a>
+      </div>
+    </div>
+  </section>
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Helpful Destinations</span>
+        <h2 class="section-title">Popular Pages on Shalom Digital Solutions</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3 class="card-title">Website &amp; App Development</h3>
+          <p class="card-desc">Corporate websites, e-commerce platforms, Android &amp; iOS apps, and custom CRM/ERP software.</p>
+          <a href="/services/" class="card-link-arrow">All Services ${iconSvg("arrow", 15)}</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Industry Software Solutions</h3>
+          <p class="card-desc">Software for hospitals, schools, colleges, real estate, retail billing, restaurants, and manufacturing.</p>
+          <a href="/industries/" class="card-link-arrow">All Industries ${iconSvg("arrow", 15)}</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Contact Our Team</h3>
+          <p class="card-desc">Discuss your project requirements directly via WhatsApp (${SITE.whatsappDisplay}) or request a free quote.</p>
+          <a href="/contact/" class="card-link-arrow">Get a Free Quote ${iconSvg("arrow", 15)}</a>
+        </article>
+      </div>
+    </div>
+  </section>`;
+
+  return renderPage({
+    title: "Page Not Found (404) | Shalom Digital Solutions",
+    description: "The requested page could not be found on Shalom Digital Solutions. Browse our website, mobile app, software, and SEO services or contact us.",
+    canonicalPath: "",
+    robotsContent: "noindex, follow",
+    activePath: "/404.html",
     content
   });
 }

@@ -43,19 +43,55 @@ export function breadcrumbSchema(items) {
 }
 
 export function organizationSchema() {
-  return {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE.name,
     url: SITE.domain,
     logo: `${SITE.domain}${SITE.logoOriginalPath}`,
+    description: SITE.footerDescription,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: SITE.locationCity,
+      addressRegion: SITE.locationRegion,
+      addressCountry: SITE.locationCountryCode
+    },
+    areaServed: [
+      { "@type": "City", name: SITE.locationCity },
+      { "@type": "State", name: SITE.locationRegion },
+      { "@type": "Country", name: SITE.locationCountry }
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       telephone: `+${SITE.whatsappNumber}`,
       contactType: "customer service",
-      availableLanguage: ["English"]
+      areaServed: SITE.locationCountryCode,
+      availableLanguage: ["English", "Telugu", "Hindi"]
     }
   };
+  if (SITE.email) {
+    schema.email = SITE.email;
+  }
+  if (Array.isArray(SITE.socialLinks) && SITE.socialLinks.length > 0) {
+    schema.sameAs = SITE.socialLinks;
+  }
+  return schema;
+}
+
+export function renderSeoVerificationAndAnalyticsHead() {
+  const parts = [];
+  if (SITE.gscVerification) {
+    parts.push(`<meta name="google-site-verification" content="${escapeHtml(SITE.gscVerification)}">`);
+  }
+  if (SITE.ga4MeasurementId) {
+    const id = escapeHtml(SITE.ga4MeasurementId);
+    parts.push(
+      `<!-- Google Analytics 4 -->`,
+      `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>`,
+      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}',{anonymize_ip:true});</script>`
+    );
+  }
+  return parts.join("\n  ");
 }
 
 export function renderHeader(activePath = "/") {
@@ -264,9 +300,12 @@ export function renderFooter() {
                 ${iconSvg("whatsapp", 16)} WhatsApp: ${SITE.whatsappDisplay}
               </a>
             </li>
+            <li>
+              <a href="tel:+${SITE.whatsappNumber}" style="color:#E2E8F0;font-weight:500;">Call: ${SITE.whatsappDisplay}</a>
+            </li>
             <li><a href="/contact/">Request a Free Quote</a></li>
-            <li style="font-size:13px;color:#94A3B8;">Email: [Business Email Placeholder]</li>
-            <li style="font-size:13px;color:#94A3B8;">Social: [LinkedIn / Instagram / Facebook URLs Pending]</li>
+            ${SITE.email ? `<li><a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a></li>` : ""}
+            <li style="font-size:13px;color:#94A3B8;">Service Region: ${escapeHtml(SITE.locationDisplay)}</li>
           </ul>
         </div>
       </div>
@@ -319,14 +358,19 @@ export function renderPage({
   description,
   canonicalPath,
   ogType = "website",
+  ogImagePath = SITE.defaultOgImage,
+  ogImageAlt = `${SITE.name} — Website, Mobile App & Software Development in ${SITE.locationCity}`,
+  robotsContent = "",
   schemas = [],
   activePath = "/",
   content,
   loadCampaigns = false
 }) {
-  const canonicalUrl = `${SITE.domain}${canonicalPath}`;
-  const ogImage = `${SITE.domain}${SITE.logoOriginalPath}`;
+  const canonicalUrl = canonicalPath ? `${SITE.domain}${canonicalPath}` : "";
+  const resolvedOgPath = ogImagePath || SITE.defaultOgImage;
+  const ogImage = resolvedOgPath.startsWith("http") ? resolvedOgPath : `${SITE.domain}${resolvedOgPath}`;
   const allSchemas = [organizationSchema(), ...schemas];
+  const extraHead = renderSeoVerificationAndAnalyticsHead();
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -335,20 +379,26 @@ export function renderPage({
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  ${robotsContent ? `<meta name="robots" content="${escapeHtml(robotsContent)}">` : ""}
+  ${canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">` : ""}
   <link rel="icon" type="image/png" href="${SITE.faviconPath}">
+  <meta name="theme-color" content="#0B1935">
+  ${extraHead}
 
   <!-- Open Graph / Twitter Card -->
+  <meta property="og:locale" content="en_IN">
   <meta property="og:type" content="${escapeHtml(ogType)}">
   <meta property="og:site_name" content="${SITE.name}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  ${canonicalUrl ? `<meta property="og:url" content="${escapeHtml(canonicalUrl)}">` : ""}
   <meta property="og:image" content="${escapeHtml(ogImage)}">
+  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

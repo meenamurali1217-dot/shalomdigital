@@ -3,19 +3,27 @@ import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "../../assets/js/whatsapp.js";
 export const SITE = {
   name: "Shalom Digital Solutions",
   shortName: "Shalom Digital",
-  basePath: "/shalomdigital",
+  basePath: typeof process !== "undefined" && process.env && process.env.SHALOM_BASE_PATH ? process.env.SHALOM_BASE_PATH : "",
   domain: "https://shalomdigitalsolution.in",
   whatsappNumber: WHATSAPP_NUMBER,
   whatsappDisplay: WHATSAPP_DISPLAY,
   whatsappBaseUrl: `https://wa.me/${WHATSAPP_NUMBER}`,
+  locationCity: "Hyderabad",
+  locationRegion: "Telangana",
+  locationCountry: "India",
+  locationCountryCode: "IN",
+  locationDisplay: "Hyderabad, Telangana, India",
+  email: "",
+  socialLinks: [],
   logoPath: "/assets/images/logo-nav.png",
   logoWebpPath: "/assets/images/logo-nav.webp",
   logoOriginalPath: "/logo.png",
+  defaultOgImage: "/public/images/hero/homepage-development-team.webp",
   faviconPath: "/favicon.png",
   ga4MeasurementId: "",
   gscVerification: "",
   footerDescription:
-    "Shalom Digital Solutions builds custom websites, mobile applications, business software, CRM/ERP platforms, and search marketing solutions tailored for growing organizations.",
+    "Shalom Digital Solutions is a Hyderabad-based technology company building custom websites, mobile applications, CRM/ERP software, Google SEO, and digital marketing solutions for growing businesses.",
   year: "2026"
 };
 

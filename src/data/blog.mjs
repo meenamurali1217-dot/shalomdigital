@@ -9,10 +9,17 @@ export const BLOG_POSTS = [
     date: "2026-11-10",
     dateDisplay: "November 10, 2026",
     author: "Shalom Digital Solutions Editorial Team",
+    dateModified: "2026-12-03",
     readTime: "4 min read",
     category: "Website Development",
+    keywords: ["business website development", "corporate website design Hyderabad", "SEO-ready website"],
+    relatedLinks: [
+      { label: "Website Development Services in Hyderabad", url: "/services/website-development/" },
+      { label: "Google SEO Services in Hyderabad", url: "/services/google-seo/" },
+      { label: "Portfolio & Solution Showcase", url: "/portfolio/" }
+    ],
     metaTitle: "Why Every Business Needs a Website | Shalom Digital Solutions",
-    metaDescription: "Discover why a professional, mobile-friendly website builds customer trust, captures 24/7 enquiries, and supports long-term business growth.",
+    metaDescription: "Learn why a mobile-friendly business website builds credibility, improves Google search visibility in Hyderabad, and captures 24/7 customer enquiries.",
     excerpt: "Social media pages alone are never fully under your control. Learn how a dedicated business website builds credibility, visibility, and consistent customer enquiries.",
     sections: [
       {
@@ -49,10 +56,17 @@ export const BLOG_POSTS = [
     date: "2026-11-14",
     dateDisplay: "November 14, 2026",
     author: "Shalom Digital Solutions Editorial Team",
+    dateModified: "2026-12-03",
     readTime: "5 min read",
     category: "Mobile App Development",
+    keywords: ["Android app development", "iOS app development", "custom mobile applications Hyderabad"],
+    relatedLinks: [
+      { label: "Mobile App Development Company in Hyderabad", url: "/services/mobile-app-development/" },
+      { label: "Restaurant Ordering & Hotel Solutions", url: "/industries/restaurant-hotel/" },
+      { label: "School Management Software & Parent Apps", url: "/industries/school-management/" }
+    ],
     metaTitle: "Benefits of Mobile Applications for Businesses | Shalom Digital Solutions",
-    metaDescription: "Explore how Android and iOS mobile apps improve customer engagement, streamline bookings and orders, and empower internal business teams.",
+    metaDescription: "See how custom Android and iOS mobile apps improve repeat engagement, bookings, ordering, and staff workflows for growing businesses in Hyderabad.",
     excerpt: "From direct customer ordering and appointment bookings to parent portals and field staff tools, explore where custom mobile applications create real value.",
     sections: [
       {
@@ -90,10 +104,17 @@ export const BLOG_POSTS = [
     date: "2026-11-18",
     dateDisplay: "November 18, 2026",
     author: "Shalom Digital Solutions Editorial Team",
+    dateModified: "2026-12-03",
     readTime: "5 min read",
     category: "Google SEO",
+    keywords: ["Google SEO services Hyderabad", "technical SEO", "local SEO services"],
+    relatedLinks: [
+      { label: "Google SEO Services in Hyderabad", url: "/services/google-seo/" },
+      { label: "Website Development Services", url: "/services/website-development/" },
+      { label: "Digital Marketing & Google Ads", url: "/services/digital-marketing/" }
+    ],
     metaTitle: "How Google SEO Helps Businesses Grow | Shalom Digital Solutions",
-    metaDescription: "Learn how technical SEO, on-page structure, local SEO, and Google Business Profile optimization bring consistent organic search traffic.",
+    metaDescription: "Learn how technical SEO, on-page website optimization, local SEO in Hyderabad, and Google Business Profile bring sustainable search enquiries.",
     excerpt: "Understand how technical SEO, local search optimization, and well-structured service pages work together to earn sustainable visibility on Google.",
     sections: [
       {
@@ -130,10 +151,17 @@ export const BLOG_POSTS = [
     date: "2026-11-22",
     dateDisplay: "November 22, 2026",
     author: "Shalom Digital Solutions Editorial Team",
+    dateModified: "2026-12-03",
     readTime: "5 min read",
     category: "Software Development",
-    metaTitle: "CRM vs ERP: Key Differences Explained | Shalom Digital Solutions",
-    metaDescription: "Compare CRM and ERP software clearly—learn what each system manages, when you need one or both, and how custom integration works.",
+    keywords: ["CRM vs ERP", "CRM software development", "ERP software development Hyderabad"],
+    relatedLinks: [
+      { label: "Custom CRM & ERP Software Development", url: "/services/software-development/" },
+      { label: "Real Estate Lead CRM Solutions", url: "/industries/real-estate/" },
+      { label: "Manufacturing ERP Software", url: "/industries/manufacturing/" }
+    ],
+    metaTitle: "CRM vs ERP: Which Does Your Business Need? | Shalom Digital",
+    metaDescription: "Compare CRM software vs ERP software—understand customer lead pipelines, billing, inventory operations, and when integrated custom software fits best.",
     excerpt: "Confused between CRM and ERP software? Here is a straightforward breakdown of how customer relationship tools and enterprise resource planning work together.",
     sections: [
       {
@@ -170,10 +198,17 @@ export const BLOG_POSTS = [
     date: "2026-11-26",
     dateDisplay: "November 26, 2026",
     author: "Shalom Digital Solutions Editorial Team",
+    dateModified: "2026-12-03",
     readTime: "4 min read",
     category: "Business Automation",
-    metaTitle: "Importance of Business Automation | Shalom Digital Solutions",
-    metaDescription: "See how automating repetitive billing, lead routing, attendance, and reporting workflows saves time and prevents costly operational errors.",
+    keywords: ["business automation software", "GST billing software", "custom software Hyderabad"],
+    relatedLinks: [
+      { label: "Custom Software & Automation in Hyderabad", url: "/services/software-development/" },
+      { label: "General Business CRM & ERP Solutions", url: "/industries/business-solutions/" },
+      { label: "Retail Billing & Inventory Software", url: "/industries/retail/" }
+    ],
+    metaTitle: "Importance of Business Automation Software | Shalom Digital Solutions",
+    metaDescription: "Discover how custom business automation for lead routing, GST billing, attendance, payroll, and inventory eliminates manual errors and delays.",
     excerpt: "Manual copy-pasting between spreadsheets wastes valuable staff hours. Discover practical ways software automation makes daily operations faster and more accurate.",
     sections: [
       {
@@ -211,10 +246,17 @@ export const BLOG_POSTS = [
     date: "2026-11-30",
     dateDisplay: "November 30, 2026",
     author: "Shalom Digital Solutions Editorial Team",
+    dateModified: "2026-12-03",
     readTime: "5 min read",
     category: "Software Development",
+    keywords: ["choose right business software", "custom software development Hyderabad", "ERP vs SaaS"],
+    relatedLinks: [
+      { label: "Software Development Company in Hyderabad", url: "/services/software-development/" },
+      { label: "Hospital Management Software", url: "/industries/hospital-management/" },
+      { label: "College Management Software", url: "/industries/college-management/" }
+    ],
     metaTitle: "How to Choose the Right Business Software | Shalom Digital Solutions",
-    metaDescription: "A practical checklist for evaluating off-the-shelf tools versus custom software development based on workflow fit, scalability, and support.",
+    metaDescription: "Use this practical buyer guide to compare off-the-shelf tools vs custom CRM, ERP, billing, or industry software for long-term scalability.",
     excerpt: "Before investing in new software, use this practical evaluation framework to compare workflow fit, total ownership cost, scalability, and support.",
     sections: [
       {

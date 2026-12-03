@@ -4,7 +4,14 @@ import {
   WHATSAPP_DISPLAY,
   getGeneralWhatsAppUrl
 } from "../../assets/js/whatsapp.js";
-import { escapeHtml, renderBreadcrumbs, breadcrumbSchema, organizationSchema, renderHeader } from "./layout.mjs";
+import {
+  escapeHtml,
+  renderBreadcrumbs,
+  breadcrumbSchema,
+  organizationSchema,
+  renderHeader,
+  renderSeoVerificationAndAnalyticsHead
+} from "./layout.mjs";
 import { iconSvg, renderResponsiveImage } from "./illustrations.mjs";
 
 export function buildGetStartedPage() {
@@ -16,27 +23,43 @@ export function buildGetStartedPage() {
     { label: "Get Started", url: canonicalPath }
   ];
 
-  const schemas = [organizationSchema(), breadcrumbSchema(crumbs)];
+  const contactPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Start Your Digital Project on WhatsApp",
+    description: "Request a free consultation and WhatsApp quotation from Shalom Digital Solutions in Hyderabad.",
+    url: canonicalUrl
+  };
+  const schemas = [organizationSchema(), breadcrumbSchema(crumbs), contactPageSchema];
+  const ogImage = `${SITE.domain}${SITE.defaultOgImage}`;
+  const ogImageAlt = `${SITE.name} — Request a Free Project Quote in ${SITE.locationCity}`;
+  const extraHead = renderSeoVerificationAndAnalyticsHead();
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Get Started | Request a Project Quote on WhatsApp | ${SITE.name}</title>
-  <meta name="description" content="Start your website, mobile app, custom software, CRM/ERP, Google SEO, or digital marketing project with Shalom Digital Solutions. Send your project details directly on WhatsApp.">
+  <title>Start Your Digital Project | Free WhatsApp Quote | ${SITE.name}</title>
+  <meta name="description" content="Request a free project consultation and WhatsApp quotation from Shalom Digital Solutions in Hyderabad for websites, mobile apps, custom software, or Google SEO.">
   <link rel="canonical" href="${canonicalUrl}">
   <link rel="icon" type="image/png" href="${SITE.faviconPath}">
+  <meta name="theme-color" content="#0B1935">
+  ${extraHead}
 
+  <meta property="og:locale" content="en_IN">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${SITE.name}">
-  <meta property="og:title" content="Get Started | Start Your Digital Project | ${SITE.name}">
-  <meta property="og:description" content="Share your project requirements and connect directly with Shalom Digital Solutions on WhatsApp for a free consultation and quotation.">
+  <meta property="og:title" content="Start Your Digital Project | Free WhatsApp Quote | ${SITE.name}">
+  <meta property="og:description" content="Share your project requirements and connect directly with Shalom Digital Solutions in Hyderabad on WhatsApp for a free consultation and quotation.">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${SITE.domain}${SITE.logoOriginalPath}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Get Started | ${SITE.name}">
-  <meta name="twitter:description" content="Start your website, mobile app, or software project with Shalom Digital Solutions.">
+  <meta name="twitter:title" content="Start Your Digital Project | Free WhatsApp Quote | ${SITE.name}">
+  <meta name="twitter:description" content="Request a website, mobile app, CRM/ERP software, or Google SEO quotation from Shalom Digital Solutions in Hyderabad.">
+  <meta name="twitter:image" content="${ogImage}">
+  <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,7 +301,11 @@ export function buildGetStartedPage() {
                 ${iconSvg("whatsapp", 16)} <span data-wa-display>${WHATSAPP_DISPLAY}</span>
               </a>
             </li>
+            <li>
+              <a href="tel:+${SITE.whatsappNumber}" style="color:#E2E8F0;font-weight:500;">Call: <span data-wa-display>${WHATSAPP_DISPLAY}</span></a>
+            </li>
             <li><a href="/contact/">Full Contact Page</a></li>
+            <li style="font-size:13px;color:#94A3B8;">Service Region: ${escapeHtml(SITE.locationDisplay)}</li>
           </ul>
         </div>
       </div>

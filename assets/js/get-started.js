@@ -109,6 +109,16 @@ function initProjectInquiryForm() {
     }
 
     const whatsappURL = sendProjectInquiry(formData);
+    if (window.ShalomAnalytics && typeof window.ShalomAnalytics.track === "function") {
+      window.ShalomAnalytics.track("generate_lead", {
+        method: "whatsapp_project_brief",
+        service_category: formData.service
+      });
+      window.ShalomAnalytics.track("contact_form_submit", {
+        status: "whatsapp_opened",
+        service_category: formData.service
+      });
+    }
     setStatus(
       "success",
       `<strong>WhatsApp chat ready!</strong> Your formatted project details have been opened in WhatsApp. Please review the pre-filled message and press <strong>Send</strong>. If a popup was blocked, <a href="${whatsappURL}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">click here to open WhatsApp</a>.`

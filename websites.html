@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Service Quick Links & URL Directory | Shalom Digital Solutions</title>
+  <title>Service Quick Links &amp; URL Directory | Shalom Digital Solutions</title>
   <meta name="description" content="Explore Shalom Digital Solutions service pages, industry solutions, or connect directly via WhatsApp.">
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://shalomdigitalsolution.in/websites.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Service Quick Links & URL Directory | Shalom Digital Solutions">
+  <meta property="og:site_name" content="Shalom Digital Solutions">
+  <meta property="og:title" content="Service Quick Links &amp; URL Directory | Shalom Digital Solutions">
   <meta property="og:description" content="Explore Shalom Digital Solutions service pages, industry solutions, or connect directly via WhatsApp.">
   <meta property="og:url" content="https://shalomdigitalsolution.in/websites.html">
-  <meta property="og:image" content="https://shalomdigitalsolution.in/logo.png">
+  <meta property="og:image" content="https://shalomdigitalsolution.in/public/images/hero/homepage-development-team.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Service Quick Links & URL Directory | Shalom Digital Solutions">
+  <meta name="twitter:title" content="Service Quick Links &amp; URL Directory | Shalom Digital Solutions">
   <meta name="twitter:description" content="Explore Shalom Digital Solutions service pages, industry solutions, or connect directly via WhatsApp.">
-  <link rel="icon" type="image/png" href="/shalomdigital/favicon.png">
-  <link rel="stylesheet" href="/shalomdigital/styles.css">
+  <meta name="twitter:image" content="https://shalomdigitalsolution.in/public/images/hero/homepage-development-team.webp">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
   <!-- Top Header -->
   <header class="site-header">
-    <a href="/shalomdigital/" class="brand-title">
-      <img src="/shalomdigital/logo.png" alt="Shalom Digital Solutions Logo" class="brand-logo-img">
+    <a href="/" class="brand-title">
+      <img src="/logo.png" alt="Shalom Digital Solutions Logo" class="brand-logo-img" width="40" height="40">
       <span>Shalom Digital Solutions</span>
     </a>
     <div class="header-right-group">
-      <a href="/shalomdigital/" class="header-nav-link">← Back to Main</a>
-      <a href="/shalomdigital/contact/" class="header-nav-link">Free Quote</a>
+      <a href="/" class="header-nav-link">&larr; Back to Main</a>
+      <a href="/contact/" class="header-nav-link">Free Quote</a>
     </div>
   </header>
 
@@ -35,7 +38,7 @@
   <main class="main-content">
     <section class="hero-box">
       <h1 class="hero-heading">
-        Explore <span class="highlight-green">Services & Solutions</span>
+        Explore <span class="highlight-green">Services &amp; Solutions</span>
       </h1>
 
       <p class="hero-subheading">
@@ -49,14 +52,14 @@
           <label for="urlSelect" class="field-label">1. Select Service / Solution Page</label>
           <select id="urlSelect" class="form-select" onchange="onSelectChange(this.value)">
             <option value="">-- Choose a Page --</option>
-            <option value="/shalomdigital/services/website-development/">Website Development Services</option>
-            <option value="/shalomdigital/services/mobile-app-development/">Mobile App Development Services</option>
-            <option value="/shalomdigital/services/software-development/">Custom Software, CRM &amp; ERP</option>
-            <option value="/shalomdigital/services/google-seo/">Google SEO Services</option>
-            <option value="/shalomdigital/services/digital-marketing/">Digital Marketing &amp; Google Ads</option>
-            <option value="/shalomdigital/industries/">Industry Software Solutions</option>
-            <option value="/shalomdigital/portfolio/">Portfolio Showcase</option>
-            <option value="/shalomdigital/contact/">Request a Free Quote</option>
+            <option value="/services/website-development/">Website Development Services</option>
+            <option value="/services/mobile-app-development/">Mobile App Development Services</option>
+            <option value="/services/software-development/">Custom Software, CRM &amp; ERP</option>
+            <option value="/services/google-seo/">Google SEO Services</option>
+            <option value="/services/digital-marketing/">Digital Marketing &amp; Google Ads</option>
+            <option value="/industries/">Industry Software Solutions</option>
+            <option value="/portfolio/">Portfolio Showcase</option>
+            <option value="/contact/">Request a Free Quote</option>
             <option value="https://wa.me/919177299362">Direct WhatsApp Chat (+91 9177299362)</option>
           </select>
         </div>
@@ -77,11 +80,11 @@
         <div class="form-field-group">
           <span class="field-label" style="margin-bottom: 4px;">Quick Shortcuts:</span>
           <div class="quick-links-wrap">
-            <button type="button" class="quick-link-pill" onclick="setAndOpen('/shalomdigital/services/website-development/')">Websites</button>
-            <button type="button" class="quick-link-pill" onclick="setAndOpen('/shalomdigital/services/mobile-app-development/')">Apps</button>
-            <button type="button" class="quick-link-pill" onclick="setAndOpen('/shalomdigital/services/software-development/')">CRM / ERP</button>
-            <button type="button" class="quick-link-pill" onclick="setAndOpen('/shalomdigital/services/google-seo/')">Google SEO</button>
-            <button type="button" class="quick-link-pill" onclick="setAndOpen('/shalomdigital/services/digital-marketing/')">Marketing</button>
+            <button type="button" class="quick-link-pill" onclick="setAndOpen('/services/website-development/')">Websites</button>
+            <button type="button" class="quick-link-pill" onclick="setAndOpen('/services/mobile-app-development/')">Apps</button>
+            <button type="button" class="quick-link-pill" onclick="setAndOpen('/services/software-development/')">CRM / ERP</button>
+            <button type="button" class="quick-link-pill" onclick="setAndOpen('/services/google-seo/')">Google SEO</button>
+            <button type="button" class="quick-link-pill" onclick="setAndOpen('/services/digital-marketing/')">Marketing</button>
             <button type="button" class="quick-link-pill" onclick="setAndOpen('https://wa.me/919177299362')">WhatsApp</button>
           </div>
         </div>
@@ -118,7 +121,7 @@
     function formatUrl(rawUrl) {
       var trimmed = rawUrl.trim();
       if (!trimmed) return "";
-      if (trimmed.endsWith(".html") || trimmed.startsWith("#") || trimmed.startsWith("/shalomdigital/")) {
+      if (trimmed.endsWith(".html") || trimmed.startsWith("#") || trimmed.startsWith("/")) {
         return trimmed;
       }
       if (/^https?:\/\//i.test(trimmed)) {

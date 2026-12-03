@@ -1,5 +1,15 @@
 # Shalom Digital Solutions - Apache Production Configuration
 Options -Indexes
+ErrorDocument 404 /404.html
+
+# Enforce HTTPS and non-www canonical domain (shalomdigitalsolution.in)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.shalomdigitalsolution\.in$ [NC,OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?shalomdigitalsolution\.in$ [NC]
+  RewriteRule ^ https://shalomdigitalsolution.in%{REQUEST_URI} [R=301,L]
+</IfModule>
 
 # Block access to source build scripts and sensitive config files
 <FilesMatch "(config\.php|config\.example\.php|\.mjs)$">
